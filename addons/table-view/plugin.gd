@@ -5,10 +5,10 @@
 extends EditorPlugin
 
 
-const TYPE = "TableView"
-const BASE = "Control"
-const SCRIPT = preload("res://addons/table-view/scripts/table_view.gd")
-const ICON = preload("res://addons/table-view/icons/table_view.svg")
+const TYPE: String = "TableView"
+const BASE: String = "Control"
+const SCRIPT: GDScript = preload("res://addons/table-view/scripts/table_view.gd")
+const ICON: Texture2D = preload("res://addons/table-view/icons/table_view.svg")
 
 
 func _enter_tree() -> void:

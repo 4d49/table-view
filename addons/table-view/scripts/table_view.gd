@@ -102,9 +102,9 @@ enum SelectMode {
 
 
 ## The number of decimal places used when stringifying floats.
-const NUMBERS_AFTER_DOT = 3
+const NUMBERS_AFTER_DOT: int = 3
 ## The minimum width allowed for any column.
-const COLUMN_MINIMUM_WIDTH = 50.0
+const COLUMN_MINIMUM_WIDTH: float = 50.0
 
 ## Constant representing an invalid column index.
 const INVALID_COLUMN: int = -1
@@ -114,7 +114,7 @@ const INVALID_ROW: int = -1
 const INVALID_CELL: int = -1
 
 # TODO: Move to theme in the future.
-const H_SEPARATION = 4
+const H_SEPARATION: int = 4
 
 
 ## The mode used for resizing columns.
@@ -304,7 +304,7 @@ func _notification(what: int) -> void:
 				if not column.visible:
 					continue
 
-				var rect := scrolled_rect_horizontal(column.rect)
+				var rect: Rect2 = scrolled_rect_horizontal(column.rect)
 				if not drawable_rect.intersects(rect):
 					continue
 
@@ -318,7 +318,7 @@ func _notification(what: int) -> void:
 
 				rect = margin_rect(rect)
 
-				var icon := get_sort_mode_icon(column.sort_mode)
+				var icon: Texture2D = get_sort_mode_icon(column.sort_mode)
 				if is_instance_valid(icon):
 					icon.draw(_canvas, get_texture_position_in_rect(icon.get_size(), rect, HORIZONTAL_ALIGNMENT_RIGHT))
 
@@ -374,7 +374,7 @@ func _notification(what: int) -> void:
 func _handle_column_event(event: InputEventMouseButton, position: Vector2) -> void:
 	position = scrolled_position_horizontal(position)
 
-	var column_idx := find_column_at_position(position)
+	var column_idx: int = find_column_at_position(position)
 	if column_idx == INVALID_COLUMN:
 		return
 
@@ -404,7 +404,7 @@ func _handle_left_mouse_row_event(event: InputEventMouseButton, row_idx: int) ->
 		select_single_row(row_idx)
 
 func _handle_cell_event(event: InputEventMouseButton, row_idx: int, position: Vector2) -> void:
-	var cell_idx := find_cell_at_position(row_idx, scrolled_position(position))
+	var cell_idx: int = find_cell_at_position(row_idx, scrolled_position(position))
 	if cell_idx == INVALID_CELL:
 		return
 
@@ -446,7 +446,7 @@ func _handle_cell_event(event: InputEventMouseButton, row_idx: int, position: Ve
 	input_handler.call(event, cell, setter, getter)
 
 func _handle_row_event(event: InputEventMouseButton, position: Vector2) -> void:
-	var row_idx := find_row_at_position(scrolled_position(position))
+	var row_idx: int = find_row_at_position(scrolled_position(position))
 	if row_idx == INVALID_ROW:
 		return
 
@@ -464,11 +464,11 @@ func _gui_input(event: InputEvent) -> void:
 		_drag_to = scrolled_position(position)
 
 		if _resized_column == INVALID_COLUMN:
-			for column in _columns:
+			for column: Dictionary in _columns:
 				if not column.visible:
 					continue
 
-				var column_rect := scrolled_rect_horizontal(column.rect).grow_side(SIDE_LEFT, -2)
+				var column_rect: Rect2 = scrolled_rect_horizontal(column.rect).grow_side(SIDE_LEFT, -2)
 				column.draw_mode = DrawMode.HOVER if column_rect.has_point(position) else DrawMode.NORMAL
 
 		# Handle interactive column resizing mode
@@ -485,7 +485,7 @@ func _gui_input(event: InputEvent) -> void:
 		queue_redraw()
 
 	elif event is InputEventMouseButton:
-		const SCROLL_FACTOR = 0.25
+		const SCROLL_FACTOR: float = 0.25
 
 		match event.get_button_index():
 			MOUSE_BUTTON_LEFT when event.is_released():
@@ -527,9 +527,9 @@ func _gui_input(event: InputEvent) -> void:
 
 func _get_tooltip(at_position: Vector2) -> String:
 	if header_has_point(at_position):
-		var column_idx := find_column_at_position(scrolled_position_horizontal(at_position))
+		var column_idx: int = find_column_at_position(scrolled_position_horizontal(at_position))
 		if column_idx != INVALID_COLUMN:
-			var tooltip := get_column_tooltip(column_idx)
+			var tooltip: String = get_column_tooltip(column_idx)
 			if tooltip.is_empty():
 				return get_column_title(column_idx)
 
@@ -537,9 +537,9 @@ func _get_tooltip(at_position: Vector2) -> String:
 	else:
 		at_position = scrolled_position(at_position)
 
-		var row_idx := find_row_at_position(at_position)
+		var row_idx: int = find_row_at_position(at_position)
 		if row_idx != INVALID_ROW:
-			var cell_idx := find_cell_at_position(row_idx, at_position)
+			var cell_idx: int = find_cell_at_position(row_idx, at_position)
 			if cell_idx != INVALID_CELL:
 				return stringify_cell(row_idx, cell_idx)
 
@@ -623,7 +623,7 @@ func header_has_point(point: Vector2) -> bool:
 
 ## Returns the rectangle area where the table content is actually drawn, accounting for scrollbars and margins.
 func get_drawable_rect() -> Rect2i:
-	var drawable_rect := Rect2i(Vector2i.ZERO, get_size())
+	var drawable_rect: Rect2i = Rect2i(Vector2i.ZERO, get_size())
 
 	@warning_ignore("narrowing_conversion")
 	drawable_rect = drawable_rect.grow_individual(
@@ -674,7 +674,7 @@ func update_table() -> void:
 		return
 
 	var cell_height: int = _font.get_height(_font_size) + _inner_margin_top + _inner_margin_bottom
-	var drawable_rect := get_drawable_rect()
+	var drawable_rect: Rect2i = get_drawable_rect()
 
 	match column_resize_mode:
 		ColumnResizeMode.STRETCH:
@@ -698,7 +698,7 @@ func update_table() -> void:
 				var ratio: float = column.minimum_width / total_width
 				var width: float = maxf(ratio * drawable_rect.size.x, column.minimum_width)
 
-				var rect := Rect2i(ofs_x, ofs_y, width, cell_height)
+				var rect: Rect2i = Rect2i(ofs_x, ofs_y, width, cell_height)
 				update_column_text_line(column.text_line, get_sort_mode_icon(column.sort_mode), rect)
 
 				column.rect = rect
@@ -716,7 +716,7 @@ func update_table() -> void:
 				if not column.visible:
 					continue
 
-				var rect := Rect2i(ofs_x, ofs_y, maxi(column.custom_width, column.minimum_width), cell_height)
+				var rect: Rect2i = Rect2i(ofs_x, ofs_y, maxi(column.custom_width, column.minimum_width), cell_height)
 				update_column_text_line(column.text_line, get_sort_mode_icon(column.sort_mode), rect)
 
 				column.rect = rect
@@ -847,7 +847,7 @@ static func create_column(
 		comparator: Callable,
 	) -> Dictionary[StringName, Variant]:
 
-	var text_line := TextLine.new()
+	var text_line: TextLine = TextLine.new()
 	text_line.set_horizontal_alignment(HORIZONTAL_ALIGNMENT_CENTER)
 
 	return {
@@ -988,7 +988,7 @@ func default_edit_handler(type: Type, hint: Dictionary) -> Callable:
 
 		Type.INT when hint.type == Hint.ENUM:
 			return func(cell: Dictionary, setter: Callable, getter: Callable) -> void:
-				var popup := PopupMenu.new()
+				var popup: PopupMenu = PopupMenu.new()
 				popup.add_theme_font_override(&"font", _font)
 				popup.add_theme_font_size_override(&"font_size", _font_size)
 				popup.add_theme_color_override(&"font_color", _font_color)
@@ -1012,7 +1012,7 @@ func default_edit_handler(type: Type, hint: Dictionary) -> Callable:
 			var flags: Dictionary = hint.flags
 
 			return func(cell: Dictionary, setter: Callable, getter: Callable) -> void:
-				var popup := PopupMenu.new()
+				var popup: PopupMenu = PopupMenu.new()
 				popup.add_theme_font_override(&"font", _font)
 				popup.add_theme_font_size_override(&"font_size", _font_size)
 				popup.add_theme_color_override(&"font_color", _font_color)
@@ -1046,7 +1046,7 @@ func default_edit_handler(type: Type, hint: Dictionary) -> Callable:
 
 		Type.INT, Type.FLOAT:
 			return func(cell: Dictionary, setter: Callable, getter: Callable) -> void:
-				var spin_box := SpinBox.new()
+				var spin_box: SpinBox = SpinBox.new()
 				spin_box.set_use_rounded_values(type == Type.INT)
 
 				if hint.type == Hint.RANGE:
@@ -1054,9 +1054,9 @@ func default_edit_handler(type: Type, hint: Dictionary) -> Callable:
 					spin_box.set_max(hint.max)
 					spin_box.set_step(maxf(hint.step, 1.0) if type == Type.INT else hint.step)
 				else:
-					const DEFAULT_MIN = -2147483648
-					const DEFAULT_MAX =  2147483647
-					const DEFAULT_STEP = 0.001
+					const DEFAULT_MIN: int = -2147483648
+					const DEFAULT_MAX: int =  2147483647
+					const DEFAULT_STEP: float = 0.001
 
 					spin_box.set_min(DEFAULT_MIN)
 					spin_box.set_max(DEFAULT_MAX)
@@ -1071,7 +1071,7 @@ func default_edit_handler(type: Type, hint: Dictionary) -> Callable:
 				else:
 					spin_box.value_changed.connect(setter)
 
-				var line_edit := spin_box.get_line_edit()
+				var line_edit: LineEdit = spin_box.get_line_edit()
 				line_edit.add_theme_font_override(&"font", _font)
 				line_edit.add_theme_font_size_override(&"font_size", _font_size)
 				line_edit.add_theme_color_override(&"font_color", _font_color)
@@ -1083,7 +1083,7 @@ func default_edit_handler(type: Type, hint: Dictionary) -> Callable:
 				self.add_child(spin_box)
 				line_edit.grab_focus()
 
-				var rect := scrolled_rect(cell.rect)
+				var rect: Rect2 = scrolled_rect(cell.rect)
 				spin_box.set_position(rect.position)
 				spin_box.set_size(rect.size)
 
@@ -1094,7 +1094,7 @@ func default_edit_handler(type: Type, hint: Dictionary) -> Callable:
 			var options: PackedStringArray = hint.enum
 
 			return func(cell: Dictionary, setter: Callable, getter: Callable) -> void:
-				var popup := PopupMenu.new()
+				var popup: PopupMenu = PopupMenu.new()
 				popup.add_theme_font_override(&"font", _font)
 				popup.add_theme_font_size_override(&"font_size", _font_size)
 				popup.add_theme_color_override(&"font_color", _font_color)
@@ -1122,7 +1122,7 @@ func default_edit_handler(type: Type, hint: Dictionary) -> Callable:
 
 		Type.STRING, Type.STRING_NAME:
 			return func(cell: Dictionary, setter: Callable, getter: Callable) -> void:
-				var line_edit := LineEdit.new()
+				var line_edit: LineEdit = LineEdit.new()
 				line_edit.add_theme_font_override(&"font", _font)
 				line_edit.add_theme_font_size_override(&"font_size", _font_size)
 				line_edit.add_theme_color_override(&"font_color", _font_color)
@@ -1146,7 +1146,7 @@ func default_edit_handler(type: Type, hint: Dictionary) -> Callable:
 				self.add_child(line_edit)
 				line_edit.grab_focus()
 
-				var rect := scrolled_rect(cell.rect)
+				var rect: Rect2 = scrolled_rect(cell.rect)
 				line_edit.set_position(rect.position)
 				line_edit.set_size(rect.size)
 
@@ -1155,11 +1155,11 @@ func default_edit_handler(type: Type, hint: Dictionary) -> Callable:
 
 		Type.COLOR:
 			return func(cell: Dictionary, setter: Callable, getter: Callable) -> void:
-				var panel := PopupPanel.new()
+				var panel: PopupPanel = PopupPanel.new()
 				panel.add_theme_stylebox_override(&"panel", _cell_edit)
 				panel.focus_exited.connect(panel.queue_free)
 
-				var color_picker := ColorPicker.new()
+				var color_picker: ColorPicker = ColorPicker.new()
 				color_picker.set_edit_alpha(hint.type != Hint.COLOR_NO_ALPHA)
 				color_picker.set_pick_color(getter.call())
 				color_picker.set_presets_visible(false)
@@ -1522,7 +1522,7 @@ func get_or_create_column_context_menu() -> PopupMenu:
 
 ## Creates a new cell dictionary with the provided type hint.
 static func create_cell(type_hint: Dictionary) -> Dictionary[StringName, Variant]:
-	var text_line := TextLine.new()
+	var text_line: TextLine = TextLine.new()
 
 	if type_hint.type == Type.CALLABLE and type_hint.hint.type == Hint.BUTTON:
 		text_line.set_horizontal_alignment(HORIZONTAL_ALIGNMENT_CENTER)
@@ -1616,7 +1616,7 @@ func get_visible_rows_count() -> int:
 
 ## Returns an array of indices of all visible rows.
 func get_visible_rows() -> PackedInt32Array:
-	var visible_rows := PackedInt32Array()
+	var visible_rows: PackedInt32Array = PackedInt32Array()
 
 	for i: int in _rows.size():
 		if _rows[i][&"visible"]:
@@ -1709,7 +1709,7 @@ func get_selected_rows() -> PackedInt32Array:
 					return [i]
 
 		SelectMode.MULTI_ROW:
-			var selected := PackedInt32Array()
+			var selected: PackedInt32Array = PackedInt32Array()
 
 			for i: int in _rows.size():
 				if _rows[i][&"selected"]:
@@ -1862,7 +1862,7 @@ func find_column_at_position(point: Vector2) -> int:
 
 ## Returns the rectangle area representing the column's resizing grip.
 func grip_rect(rect: Rect2) -> Rect2:
-	const GRIP_SIZE = 6
+	const GRIP_SIZE: int = 6
 
 	return Rect2(
 		rect.position.x + rect.size.x - GRIP_SIZE,
@@ -1880,7 +1880,7 @@ func find_resizable_column(point: Vector2) -> int:
 		if not _columns[i][&"visible"]:
 			continue
 
-		var rect := scrolled_rect_horizontal(_columns[i][&"rect"])
+		var rect: Rect2 = scrolled_rect_horizontal(_columns[i][&"rect"])
 		if grip_rect(rect).has_point(point):
 			return i
 
@@ -1934,7 +1934,7 @@ func scrolled_position_horizontal(point: Vector2) -> Vector2:
 
 
 ## Returns a [Rect2] representing the rect after applying scroll offsets.
-func scrolled_rect(rect: Rect2, horizontal_only := false) -> Rect2:
+func scrolled_rect(rect: Rect2, horizontal_only: bool = false) -> Rect2:
 	return Rect2(rect.position - Vector2(_h_scroll.get_value(), _v_scroll.get_value()), rect.size)
 
 ## Returns a [Rect2] representing the rect after applying horizontal scroll offsets.
@@ -1981,7 +1981,7 @@ func _on_column_rmb_clicked(column_idx: int) -> void:
 func _on_row_selection_changed() -> void:
 	match get_select_mode():
 		SelectMode.SINGLE_ROW:
-			var selected_rows := get_selected_rows()
+			var selected_rows: PackedInt32Array = get_selected_rows()
 			if selected_rows.is_empty():
 				return
 
@@ -2005,7 +2005,7 @@ func _on_scroll_value_changed(_value: float) -> void:
 
 ## Renders text within a rectangle with optional outline.
 static func draw_text_line(ci: RID, text_line: TextLine, font_color: Color, outline_size: int, outline_color: Color, rect: Rect2) -> void:
-	var text_position := Vector2(rect.position.x, rect.position.y + rect.size.y * 0.5 - text_line.get_size().y * 0.5)
+	var text_position: Vector2 = Vector2(rect.position.x, rect.position.y + rect.size.y * 0.5 - text_line.get_size().y * 0.5)
 
 	if outline_size and outline_color.a:
 		text_line.draw_outline(ci, text_position, outline_size, outline_color)
