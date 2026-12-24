@@ -1,8 +1,5 @@
-# Godot auto generated files
-*.import
+# Godot 4+ specific ignores
+.godot/
 
-/.gitattributes export-ignore
-/.gitignore export-ignore
-/example.tscn export-ignore
-/LICENSE.md export-ignore
-/README.md export-ignore
+*.import
+*.uid
