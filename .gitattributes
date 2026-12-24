@@ -6,4 +6,4 @@
 /.gitignore export-ignore
 /LICENSE export-ignore
 /README.md export-ignore
-/example.tscn export-ignore
+/demo.tscn export-ignore
