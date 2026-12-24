@@ -6,4 +6,7 @@
 /.gitignore export-ignore
 /LICENSE export-ignore
 /README.md export-ignore
+/demo.gd export-ignore
 /demo.tscn export-ignore
+/icon.svg export-ignore
+/project.godot export-ignore
