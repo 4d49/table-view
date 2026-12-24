@@ -25,11 +25,11 @@ enum RowMenu {
 	MAX,
 }
 
-const COST_MIN = 0
-const COST_MAX = 10_000
+const COST_MIN: int = 0
+const COST_MAX: int = 10_000
 
-const WEIGHT_MIN = 0.0
-const WEIGHT_MAX = 10.0
+const WEIGHT_MIN: float = 0.0
+const WEIGHT_MAX: float = 10.0
 
 const STATUS: PackedStringArray = ["Active", "Inactive", "Suspended", "Deleted"]
 
@@ -45,41 +45,41 @@ var row_menu: PopupMenu = null
 func _ready() -> void:
 	# The `add_column` method returns the index of the new column.
 	# The first argument is the column title, the second its type.
-	var uid := table_view.add_column("UID", TableView.Type.STRING_NAME, TableView.hint_string_length(20))
+	var uid: int = table_view.add_column("UID", TableView.Type.STRING_NAME, TableView.hint_string_length(20))
 	table_view.set_column_minimum_width(uid, 75)
 
-	var name := table_view.add_column("Name", TableView.Type.STRING)
+	var name: int = table_view.add_column("Name", TableView.Type.STRING)
 	table_view.set_column_minimum_width(name, 150)
 
-	var description := table_view.add_column("Description", TableView.Type.STRING)
+	var description: int = table_view.add_column("Description", TableView.Type.STRING)
 	table_view.set_column_minimum_width(description, 150)
 
-	var unique := table_view.add_column("Unique", TableView.Type.BOOL)
+	var unique: int = table_view.add_column("Unique", TableView.Type.BOOL)
 
 	# The third argument is the type of hint.
 	# The fourth argument is a type hint string.
-	var cost := table_view.add_column("Cost", TableView.Type.INT, TableView.hint_range(COST_MIN, COST_MAX, 1))
+	var cost: int = table_view.add_column("Cost", TableView.Type.INT, TableView.hint_range(COST_MIN, COST_MAX, 1))
 	table_view.set_column_minimum_width(cost, 75)
-	var weight := table_view.add_column("Weight", TableView.Type.FLOAT, TableView.hint_range(WEIGHT_MIN, WEIGHT_MAX, 0.1))
+	var weight: int = table_view.add_column("Weight", TableView.Type.FLOAT, TableView.hint_range(WEIGHT_MIN, WEIGHT_MAX, 0.1))
 	table_view.set_column_minimum_width(weight, 75)
 
 	# Create an enum column type.
-	var type := table_view.add_column("Type", TableView.Type.INT, TableView.hint_enum(Type))
+	var type: int = table_view.add_column("Type", TableView.Type.INT, TableView.hint_enum(Type))
 	table_view.set_column_minimum_width(type, 100)
 
-	var status := table_view.add_column("Status", TableView.Type.STRING, TableView.hint_string_enum(STATUS))
+	var status: int = table_view.add_column("Status", TableView.Type.STRING, TableView.hint_string_enum(STATUS))
 	table_view.set_column_minimum_width(status, 100)
 
 	# Create a flags column type.
-	var flags := table_view.add_column("Flags", TableView.Type.INT, TableView.hint_flags(Flags))
+	var flags: int = table_view.add_column("Flags", TableView.Type.INT, TableView.hint_flags(Flags))
 	table_view.set_column_minimum_width(flags, 125)
 
-	var color := table_view.add_column("Color", TableView.Type.COLOR, TableView.hint_color_no_alpha())
-	var button := table_view.add_column("Button", TableView.Type.CALLABLE, TableView.hint_button("Print"))
+	var color: int = table_view.add_column("Color", TableView.Type.COLOR, TableView.hint_color_no_alpha())
+	var button: int = table_view.add_column("Button", TableView.Type.CALLABLE, TableView.hint_button("Print"))
 
 	# Some method returning an array with dictionaries.
 	for data: Dictionary in get_some_data():
-		var row_idx := table_view.add_row()
+		var row_idx: int = table_view.add_row()
 		table_view.set_row_metadata(row_idx, data)
 
 		# Previously declared variables are used as the column index.
@@ -131,7 +131,7 @@ func get_some_data() -> Array[Dictionary]:
 
 
 func _on_filter_line_text_changed(text: String) -> void:
-	const COLUMN_NAME = 1
+	const COLUMN_NAME: int = 1
 
 	var callable: Callable = text.is_subsequence_ofn
 	table_view.filter_rows_by_callable(COLUMN_NAME, callable)
@@ -145,7 +145,7 @@ func _on_column_double_clicked(column_idx: int) -> void:
 	print("Column double clicked: %d" % column_idx)
 
 func _on_column_rmb_clicked(column_idx: int) -> void:
-	const REMOVE = 1 << 8
+	const REMOVE: int = 1 << 8
 
 	if is_instance_valid(column_menu):
 		column_menu.queue_free()
